@@ -1,0 +1,171 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  BookOpen, Brain, TrendingUp, Landmark, Target, Award, 
+  ChevronRight, Play, Pause, Square, Volume2 
+} from 'lucide-react';
+
+export default function App() {
+  const [activeSection, setActiveSection] = useState('executive');
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const navItems = [
+    { id: 'executive', label: 'Executive Abstract', icon: BookOpen },
+    { id: 'critical', label: 'Critical Synthesis', icon: Brain },
+    { id: 'empirical', label: 'Empirical Learnings', icon: TrendingUp },
+    { id: 'omnichannel', label: 'Omnichannel Imperative', icon: Target },
+    { id: 'strategic', label: 'Strategic Application', icon: Landmark },
+    { id: 'future', label: 'Future Research', icon: Award },
+  ];
+
+  const content = {
+    executive: { 
+        title: "I. Executive Abstract & High-Level Interpretation", 
+        image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1000",
+        body: "The module provided by Professor Shihmin Lo outlines a paradigm shift in global supply chain management (SCM)—transitioning from traditional, cost-centric procurement models to dynamic, resilience-centric ecosystems. In an era defined by geopolitical friction and macroeconomic volatility, the foundation of Supplier Relationship Management (SRM) must be anchored in sophisticated risk-sharing mechanisms rather than mere pricing agreements.\n\nThe text highlights that modern strategic defense against tariff threats relies on the deployment of flexible contractual tools, notably precisely calibrated Force Majeure clauses, Service Level Agreements (SLAs), volume-tier pricing, and raw material indexation. Furthermore, it conceptualizes omnichannel retail as the ultimate competitive differentiator. By establishing Online-to-Offline (O2O) infrastructures like the BOPIS (Buy Online, Pick Up In Store) model, organizations can satisfy consumer demands for instant gratification while simultaneously mitigating heavy shipping logistics and generating in-store foot traffic." 
+    },
+    critical: { 
+        title: "II. Critical Reaction: A Dialectical Synthesis of AI and SCM", 
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1000",
+        body: "The most profound intellectual insight within the content is the delineation of boundaries between algorithmic determinism and executive strategy. Often, the relationship between traditional, human-centric supply chain management (the thesis) and AI-driven automation (the anti-thesis) is viewed as an inherent conflict. However, navigating the modern global market requires a dialectical synthesis of the two, rather than allowing them to remain in opposition.\n\nArtificial Intelligence is fundamentally a diagnostic engine; it can analyze massive, complex datasets to revolutionize demand forecasting, or execute VRP (Vehicle Routing Problem) algorithms to minimize fleet travel time and fuel consumption. Yet, the course rightfully argues that strategic decision-making remains deeply reliant on human judgment. While AI can predict a supply shortfall, only human tact can navigate the geopolitical nuances of renegotiating an international contract amidst a trade war or evaluating a supplier’s adherence to complex Environmental, Social, and Governance (ESG) standards. True resilience lies in the Augmented Supply Chain—where algorithmic efficiency and human strategic empathy operate in tandem." 
+    },
+    empirical: { 
+        title: "III. Key Empirical Learnings", 
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000",
+        body: "Through the rigorous examination of these frameworks, several critical technical and strategic competencies have been solidified:\n\nHolistic Supplier Evaluation: True supply chain resilience demands that partners be assessed across multidimensional axes—not just cost, but quality, delivery timeliness, operational flexibility, and ESG compliance.\n\nAlgorithmic Inventory Optimization: AI shifts inventory turnover strategies from reactive to proactive. Instead of relying on margin-destroying discounts to clear slow-moving stock, AI identifies optimal product bundling, preserving brand equity while ensuring liquidity.\n\nThe Dual-Function of O2O Retail: The BOPIS model acts as both a cost-saving logistics mechanism and a front-line revenue generator, providing critical up-selling opportunities at the point of physical pickup." 
+    },
+    omnichannel: { 
+        title: "IV. Conclusion: The Omnichannel Imperative", 
+        image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=1000",
+        body: "Ultimately, successful retail management in the 21st century seamlessly blends digital convenience with physical experience across all dimensions. As Small and Medium Enterprises (SMEs) face international market swings, they must continuously balance long-term stability with short-term operational flexibility. Moving forward, the organizations that thrive will be those that integrate data science not just into their backend logistics, but into the very fabric of their consumer-facing retail infrastructure." 
+    },
+    strategic: { 
+        title: "V. Strategic Application: Professional Trajectory & Civic Impact", 
+        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1000",
+        body: "The synthesis of technological innovation and business administration—the core philosophy embedded within the BAITIA program at National Chi Nan University—requires moving beyond theoretical frameworks into actionable market strategies. The operational insights drawn from Professor Lo’s module directly inform the ongoing thesis research regarding how AI disclosure influences brand trust in Gen Z short-form video advertising.\n\nIn the O2O and BOPIS retail models, AI algorithms analyze purchase histories to generate personalized upsell recommendations at physical pickup points. Examining these automated touchpoints through a dual-mediation model of persuasion knowledge and perceived authenticity will determine whether consumers perceive these AI-driven supply chain optimizations as helpful conveniences or intrusive marketing tactics. If customers are aware that an algorithm generated their BOPIS upsell, maintaining brand trust becomes a complex psychological challenge that this research is perfectly positioned to address.\n\nFurthermore, analyzing these global SCM frameworks provides a macro-perspective capable of scaling up localized civic experiences. The foundational operational logistics observed during engagements with the Zamboanga City Mayor's office and the DCCCO Multipurpose Cooperative can be modernized using these exact flexibility tools. Implementing volume-tier pricing or basic predictive algorithms in cooperative or civic procurement environments can shield local institutions from sudden global market swings, ultimately improving public service delivery.\n\nOperating within the academic and technological landscape of Puli, Nantou, provides a strategic vantage point for this continuous learning. Taiwan’s pivotal position in global semiconductor and manufacturing supply chains serves as a live, real-time case study in balancing geopolitical risks, tariff threats, and technological disruption. Moving forward, the objective is to bridge the gap between backend AI supply chain efficiency and front-end brand integrity, ensuring that technological integration remains transparent, resilient, and deeply human-centric." 
+    },
+    future: { 
+        title: "VI. Future Research Vectors", 
+        image: "https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&q=80&w=1000",
+        body: "To further elevate the application of this knowledge, subsequent analyses will explore:\n\nPredictive ESG Monitoring: How natural language processing (NLP) can be used to scan global news feeds and predict a supplier's future ESG compliance risks before they disrupt the supply chain.\n\nThe Transparency Paradox in Retail AI: Determining the exact threshold where hyper-personalized AI supply-chain bundling begins to trigger consumer persuasion knowledge, thereby eroding perceived brand authenticity." 
+    }
+  };
+
+  const stopSpeech = () => {
+    window.speechSynthesis.cancel();
+    setIsSpeaking(false);
+    setIsPaused(false);
+  };
+
+  const handleSpeak = () => {
+    if (isPaused) {
+      window.speechSynthesis.resume();
+      setIsPaused(false);
+    } else {
+      stopSpeech();
+      const utterance = new SpeechSynthesisUtterance(content[activeSection].body);
+      utterance.onend = () => setIsSpeaking(false);
+      window.speechSynthesis.speak(utterance);
+      setIsSpeaking(true);
+    }
+  };
+
+  const handlePause = () => {
+    window.speechSynthesis.pause();
+    setIsPaused(true);
+  };
+
+  useEffect(() => {
+    stopSpeech();
+  }, [activeSection]);
+
+  return (
+    <div className="min-h-screen bg-sky-50 flex flex-col md:flex-row text-slate-900">
+      <nav className="w-full md:w-72 bg-sky-900 text-white p-6 shadow-xl">
+        <div className="mb-8">
+          <h1 className="text-2xl font-bold text-yellow-400">REFLECTION NO. 1</h1>
+          <div className="mt-4 text-sm text-sky-200 border-t border-sky-700 pt-4">
+            <p className="font-semibold text-white">JOSHUA N. PINILI</p>
+            <p>114265516</p>
+            <p>ITBM - EMI</p>
+            <p>BAITIA MASTER 1</p>
+            <p className="mt-2 text-yellow-300 font-medium">BONUS ASSIGNMENT</p>
+          </div>
+        </div>
+        <div className="space-y-2">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setActiveSection(item.id)}
+              className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${activeSection === item.id ? 'bg-yellow-500 text-sky-900 font-bold shadow-lg' : 'hover:bg-sky-800'}`}
+            >
+              <item.icon size={18} />
+              <span className="text-sm font-medium">{item.label}</span>
+              {activeSection === item.id && <ChevronRight size={16} className="ml-auto" />}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <main className="flex-1 p-8 md:p-12 overflow-y-auto">
+        <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-sky-100">
+          <div className="mb-6 p-4 bg-sky-50 rounded-lg border border-sky-100">
+            <p className="text-sm font-semibold text-sky-900 mb-1">
+              Title: CAREER STRATEGY ARCHITECTURE - Career Strategy Architecture: From Competence Foundation to AI-Age Industry Alignment:
+            </p>
+            <a 
+              href="https://lolopodcast.github.io/Career-Strategy-Architecture/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-xs text-sky-600 hover:underline hover:text-sky-800 transition-colors"
+            >
+              Source: https://lolopodcast.github.io/Career-Strategy-Architecture/
+            </a>
+          </div>
+
+          <div className="flex items-center justify-between mb-6 pb-4 border-b border-sky-100">
+            <h2 className="text-3xl font-bold text-sky-900 pr-4">
+              {content[activeSection].title}
+            </h2>
+            
+            <div className="flex items-center gap-6 bg-[#f0f7ff] px-6 py-2.5 rounded-full shadow-sm shrink-0 border border-sky-50">
+              {!isSpeaking || isPaused ? (
+                <button onClick={handleSpeak} className="text-[#025c99] hover:opacity-80 transition-opacity flex items-center justify-center">
+                  <Play size={26} fill="currentColor" strokeWidth={0} />
+                </button>
+              ) : (
+                <button onClick={handlePause} className="text-[#025c99] hover:opacity-80 transition-opacity flex items-center justify-center">
+                  <Pause size={26} fill="currentColor" strokeWidth={0} />
+                </button>
+              )}
+              <button onClick={stopSpeech} className="text-[#da291c] hover:opacity-80 transition-opacity flex items-center justify-center">
+                <Square size={22} fill="currentColor" strokeWidth={0} className="rounded-sm" />
+              </button>
+              <div className="flex items-center gap-2">
+                <Volume2 size={24} className="text-[#38bdf8]" strokeWidth={2.5} />
+                <span className="text-sm font-extrabold text-[#38bdf8] uppercase tracking-wider">Voice</span>
+              </div>
+            </div>
+          </div>
+          
+          {content[activeSection].image && (
+            <div className="mb-8 w-full h-72 overflow-hidden rounded-xl border border-sky-100 shadow-sm relative group">
+              <img 
+                src={content[activeSection].image} 
+                alt={content[activeSection].title}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-sky-900/30 to-transparent pointer-events-none"></div>
+            </div>
+          )}
+
+          <div className="prose prose-slate prose-lg max-w-none leading-relaxed text-slate-800">
+            {content[activeSection].body.split('\n').map((para, i) => (
+              <p key={i} className="mb-4">{para}</p>
+            ))}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
